@@ -1,0 +1,146 @@
+---
+title: Changelog
+description: Track the latest updates, improvements, and bug fixes in Viskcy Lahe to stay informed about new features and changes.
+---
+
+## Recent Releases
+
+Stay current with Viskcy Lahe's evolution. Review the latest releases below to understand new capabilities, fixes, and any required actions.
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added real-time collaboration for shared documentation spaces
+- Introduced customizable themes with brand color support (e.g., `#199454`)
+- New export options including PDF and Markdown bundles
+
+## Improvements
+
+- Enhanced search performance by `>40%`
+- Updated editor with syntax highlighting for 20+ languages
+
+## Bug Fixes
+
+- Fixed document versioning conflicts during concurrent edits
+- Resolved mobile responsiveness issues in navigation
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Integrated version history with diff viewer
+- Added API endpoints for programmatic document management
+
+## Bug Fixes
+
+- Patched authentication token refresh errors
+- Corrected table rendering glitches in preview mode
+
+## Deprecations
+
+- Legacy shortcode syntax deprecated; migrate to new template engine
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["breaking", "feature"]}>
+
+## Initial Release
+
+- Core documentation workspace with folders and permissions
+- Rich text editor with embeds and attachments
+- Basic analytics for page views and edits
+
+## Breaking Changes
+
+- Initial setup requires new project configuration format
+
+</Update>
+
+## Upgrade Instructions
+
+Follow these steps to update Viskcy Lahe smoothly.
+
+<Steps>
+  <Step title="Backup Data" icon="database">
+
+    Export your current workspace:
+
+````bash
+viskcy export --workspace my-project > backup.json
+````
+
+  </Step>
+  <Step title="Update Package" icon="download">
+
+    <Tabs>
+      <Tab title="npm" icon="package">
+````bash
+npm install viskcy-lahe@latest
+````
+      </Tab>
+      <Tab title="yarn" icon="package">
+````bash
+yarn add viskcy-lahe@latest
+````
+      </Tab>
+    </Tabs>
+
+  </Step>
+  <Step title="Run Migrations" icon="settings">
+
+    Apply any schema changes:
+
+````bash
+viskcy migrate --env production
+````
+
+  </Step>
+  <Step title="Verify" icon="check-circle">
+
+    Test core functionality and review changelogs for breaking changes.
+
+  </Step>
+</Steps>
+
+<Callout kind="alert">
+Check the [migration guide](/configuration#upgrading) for v1.2.0 specifics, especially deprecated shortcodes.
+</Callout>
+
+## Change Summary
+
+| Version | Date       | Key Changes                  | Tags              |
+|---------|------------|------------------------------|-------------------|
+| v1.2.0 | 2024-10-15 | Collaboration, themes, exports | feature, improvement |
+| v1.1.0 | 2024-09-20 | Version history, API         | feature, bugfix   |
+| v1.0.0 | 2024-08-10 | Core workspace launch        | breaking, feature |
+
+## Upcoming Roadmap
+
+<Columns cols={3}>
+  <Card title="Q4 2024" icon="rocket" href="#roadmap-q4">
+    AI-powered content suggestions and auto-tagging.
+  </Card>
+  <Card title="Q1 2025" icon="star" href="#roadmap-q1">
+    Advanced integrations with GitHub and Slack.
+  </Card>
+  <Card title="Q2 2025" icon="trending-up" href="#roadmap-q2">
+    Enterprise features like SSO and audit logs.
+  </Card>
+</Columns>
+
+<Expandable title="Detailed Roadmap" default-open="false">
+
+Explore planned enhancements:
+
+- Enhanced mobile app with offline editing
+- Custom workflows and automation triggers
+- Expanded plugin ecosystem
+
+</Expandable>
+
+<Callout kind="tip">
+Submit feedback or feature requests via the [feedback form](https://dashboard.example.com/feedback). Your input shapes future releases.
+</Callout>

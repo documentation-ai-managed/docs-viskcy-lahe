@@ -1,0 +1,135 @@
+---
+title: Core Features
+description: Explore the main capabilities of Viskcy Lahe, including collaboration tools and content management options for effective documentation.
+---
+
+## Overview
+
+Viskcy Lahe provides a comprehensive set of tools for creating, managing, and sharing documentation. You can build structured spaces for your projects, track changes over time, and collaborate with teams seamlessly. Key capabilities include intuitive editing interfaces, version history, real-time collaboration, powerful search, and extensive customization.
+
+<Columns cols={3}>
+  <Card title="Document Creation" icon="edit-3" href="#document-creation">
+    Create and edit rich documents with Markdown support.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="#version-control">
+    Track changes and revert to previous versions easily.
+  </Card>
+  <Card title="Collaboration" icon="users" href="#collaboration">
+    Share spaces and invite team members for joint editing.
+  </Card>
+  <Card title="Search & Organization" icon="search" href="#search-organization">
+    Find content quickly with advanced search and tagging.
+  </Card>
+  <Card title="Customization" icon="settings" href="#customization">
+    Tailor spaces to match your branding and workflows.
+  </Card>
+</Columns>
+
+## Document Creation and Editing
+
+Start building your documentation with Viskcy Lahe's editor. You access a WYSIWYG interface or switch to Markdown mode for precise control.
+
+<Steps>
+  <Step title="Create a New Document" icon="plus">
+    Navigate to your space and click the `+ New Document` button. Choose a template or start blank.
+  </Step>
+  <Step title="Edit Content">
+````markdown
+# Welcome to My Doc
+
+Add your **bold** text, lists, and code blocks.
+
+## Features
+
+- Real-time previews
+- Embed images and links
+````
+  </Step>
+  <Step title="Publish">
+    Click `Publish` to make it live. Changes save automatically.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+Use keyboard shortcuts like `Ctrl+B` for bold and `Ctrl+K` for links to speed up editing.
+</Callout>
+
+## Version Control and History Tracking
+
+Viskcy Lahe automatically saves every change, allowing you to view and restore versions.
+
+<CodeGroup tabs="View History,Restore Version">
+```javascript
+// View version history via API
+const versions = await fetch('/api/docs/my-doc/versions');
+console.log(versions); // Array of version objects
+```
+```bash
+# CLI command to list versions
+viskcy versions my-doc --space project1
+```
+</CodeGroup>
+
+Each version includes a timestamp, author, and diff view. Select `History` from the document menu to browse.
+
+## Collaboration and Sharing Features
+
+Invite team members and control access levels. Share public links or embed documents.
+
+<Tabs>
+  <Tab title="Invite Users" icon="user-plus">
+    In space settings, add emails or generate invite links. Set roles: Viewer, Editor, Admin.
+  </Tab>
+  <Tab title="Real-time Editing" icon="edit-3">
+    Multiple users edit simultaneously with live cursors and conflict resolution.
+  </Tab>
+  <Tab title="Sharing" icon="share-2">
+    Generate shareable links with expiration dates and password protection.
+  </Tab>
+</Tabs>
+
+<Callout kind="info">
+Collaboration updates sync in `<1s` across all users.
+</Callout>
+
+## Search and Organization Functionalities
+
+Organize content with nested pages, tags, and full-text search.
+
+| Feature | Description |
+|---------|-------------|
+| Global Search | Search across all spaces by keyword or tag |
+| Tags | Add custom tags like `api`, `guide` for filtering |
+| Folders | Nest pages hierarchically for structure |
+
+Use the search bar to find `API endpoints` instantly.
+
+## Customization Options for Spaces
+
+Tailor spaces with themes, permissions, and custom domains.
+
+<Expandable title="Advanced Customization" default-open="false">
+Set a custom domain via space settings. Upload logos and adjust colors.
+
+```json
+{
+  "theme": {
+    "primaryColor": "#199454",
+    "logoUrl": "https://your-logo.com/image.png"
+  },
+  "permissions": {
+    "publicRead": true,
+    "customDomain": "docs.yourcompany.com"
+  }
+}
+```
+</Expandable>
+
+<Columns cols={2}>
+  <Card title="Next: Quickstart" icon="zap" href="/quickstart">
+    Set up your first space.
+  </Card>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Manage user access securely.
+  </Card>
+</Columns>

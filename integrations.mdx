@@ -1,0 +1,203 @@
+---
+title: Integrations and Extensions
+description: Learn how to connect Viskcy Lahe with third-party tools to enhance your documentation workflow and automate processes.
+---
+
+## Overview
+
+Viskcy Lahe supports seamless integrations with popular third-party services. You can automate notifications, sync content, embed external tools, and build custom extensions using webhooks and our API. These features help you streamline your documentation workflow without leaving your dashboard.
+
+<Callout kind="tip">
+Start with webhooks for simple notifications, then explore API access for advanced automation.
+</Callout>
+
+## Supported Integrations
+
+Connect Viskcy Lahe to your favorite tools using native integrations or webhooks.
+
+<Columns cols={3}>
+  <Card title="GitHub" icon="github" href="https://github.com">
+    Sync documentation with repositories. Push changes directly from your repo.
+  </Card>
+  <Card title="Slack" icon="message-circle" href="https://slack.com">
+    Receive real-time notifications for updates and deployments.
+  </Card>
+  <Card title="Zapier" icon="zap" href="https://zapier.com">
+    Build no-code automations with 5000+ apps.
+  </Card>
+</Columns>
+
+<Columns cols={2}>
+  <Card title="Notion" icon="edit-3" href="https://notion.so">
+    Import and sync pages from Notion workspaces.
+  </Card>
+  <Card title="Google Drive" icon="file-text" href="https://drive.google.com">
+    Embed and sync files from your Drive.
+  </Card>
+</Columns>
+
+## Setting Up Webhooks for Notifications
+
+Webhooks notify external services when events occur in Viskcy Lahe, such as page updates or new comments.
+
+<Steps>
+  <Step title="Navigate to Integrations" icon="settings">
+    Go to your workspace settings and select the `Integrations` tab.
+  </Step>
+  <Step title="Create Webhook" icon="plus">
+    Click `New Webhook`, enter your endpoint URL, and select events like `page.updated` or `comment.created`.
+  </Step>
+  <Step title="Test and Save" icon="check-circle">
+    Send a test payload, verify receipt, then save the webhook.
+  </Step>
+</Steps>
+
+Handle incoming webhooks in your server. Here's an example payload:
+
+<CodeGroup tabs="Node.js,Python">
+  ```javascript
+  app.post('/webhook', (req, res) => {
+    const event = req.headers['x-viskcy-event']; // e.g., "page.updated"
+    const data = req.body;
+    console.log(`Event: ${event}`, data);
+    res.status(200).send('OK');
+  });
+  ```
+  ```python
+  from flask import Flask, request
+
+  app = Flask(__name__)
+
+  @app.route('/webhook', methods=['POST'])
+  def webhook():
+      event = request.headers.get('X-Viskcy-Event')
+      data = request.json
+      print(f"Event: {event}", data)
+      return 'OK', 200
+  ```
+</CodeGroup>
+
+## API Access for Custom Extensions
+
+Build custom integrations using our REST API at `https://api.example.com/v1`.
+
+<ParamField path="workspaceId" param-type="string" required="true">
+  Your unique workspace identifier.
+</ParamField>
+
+<ParamField header="Authorization" param-type="string" required="true">
+  Bearer `{YOUR_API_KEY}`.
+</ParamField>
+
+<Request tabs="cURL,JavaScript">
+  ```bash
+  curl -X POST https://api.example.com/v1/pages \
+    -H "Authorization: Bearer YOUR_API_KEY" \
+    -H "Content-Type: application/json" \
+    -d '{
+      "title": "New Page",
+      "content": "Hello from integration!"
+    }'
+  ```
+  ```javascript
+  const response = await fetch('https://api.example.com/v1/pages', {
+    method: 'POST',
+    headers: {
+      'Authorization': 'Bearer YOUR_API_KEY',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      title: 'New Page',
+      content: 'Hello from integration!'
+    })
+  });
+  ```
+</Request>
+
+<Response tabs="200,400">
+  ```json
+  {
+    "id": "page-uuid",
+    "title": "New Page",
+    "status": "success"
+  }
+  ```
+  ```json
+  {
+    "error": "Invalid API key",
+    "code": 401
+  }
+  ```
+</Response>
+
+## Embedding External Content
+
+Embed tools like Figma prototypes or Google Forms directly in your docs.
+
+Use standard iframe syntax:
+
+````jsx
+<iframe
+  src="https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Ffile%2F..."
+  width="100%"
+  height="450"
+  style={{border: 'none', borderRadius: '8px'}}
+/>
+````
+
+<Callout kind="alert">
+Ensure embeds respect privacy settings and use `loading="lazy"` for performance.
+</Callout>
+
+## Syncing with Version Control Systems
+
+<Tabs>
+  <Tab title="GitHub" icon="github">
+    Connect your repo to auto-deploy docs on push.
+
+    <Steps>
+      <Step title="Authorize GitHub">
+        In settings, click `Connect GitHub` and grant access.
+      </Step>
+      <Step title="Select Repository">
+        Choose your repo and branch (e.g., `main`).
+      </Step>
+      <Step title="Configure Build">
+        Set build command: `npm run build`.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="GitLab" icon="git-branch">
+    Similar setup for GitLab CI/CD.
+
+    ```yaml
+    deploy:
+      script:
+        - echo "Deploying to Viskcy Lahe"
+        - curl -X POST https://api.example.com/v1/deploy \
+          -H "Authorization: Bearer $VL_API_KEY" \
+          -d '{"repo": "my-repo"}'
+    ```
+  </Tab>
+</Tabs>
+
+## Best Practices
+
+- Test webhooks in staging before production.
+- Rotate API keys regularly.
+- Use version pinning for GitHub Actions.
+
+<Expandable title="Advanced: Custom Webhook Validation" default-open="false">
+Verify webhook signatures to prevent spoofing:
+
+```javascript
+const crypto = require('crypto');
+const signature = req.headers['x-viskcy-signature'];
+const hash = crypto.createHmac('sha256', 'YOUR_WEBHOOK_SECRET')
+  .update(JSON.stringify(req.body))
+  .digest('hex');
+if (signature !== `sha256=${hash}`) {
+  return res.status(401).send('Unauthorized');
+}
+```
+</Expandable>
